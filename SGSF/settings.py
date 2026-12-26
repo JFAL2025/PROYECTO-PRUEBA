@@ -67,14 +67,13 @@ if DATABASE_URL:
         'default': dj_database_url.config(default=DATABASE_URL, conn_max_age=600)
     }
 else:
-    # Fallback: usa las variables individuales (para local con .env)
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
             'NAME': os.environ.get('DB_NAME', 'neondb'),
             'USER': os.environ.get('DB_USER', 'neondb_owner'),
             'PASSWORD': os.environ.get('DB_PASSWORD', ''),
-            'HOST': os.environ.get('DB_HOST', ''),
+            'HOST': os.environ.get('DB_HOST', ''),  # <-- Debe estar definido en Render
             'PORT': os.environ.get('DB_PORT', '5432'),
             'OPTIONS': {'sslmode': 'require'},
         }
